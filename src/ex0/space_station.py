@@ -33,7 +33,7 @@ def main() -> None:
         crew_size=6,
         power_level=85.5,
         oxygen_level=92.3,
-        last_maintenance=datetime.now(tz=UTC),
+        last_maintenance=datetime.now(UTC),
     )
     print("Valid station created:")
     print_stats(station)
