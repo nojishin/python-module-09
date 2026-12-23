@@ -94,7 +94,7 @@ def main() -> None:
             location="Area 51, Nevada",
             signal_strength=8.5,
             duration_minutes=45,
-            witness_count=2,
+            witness_count=2,  # invalid: telepathic needs 3+
             message_received="Greetings from Zeta Reticuli",
         )
     except ValidationError as e:
