@@ -78,12 +78,10 @@ def print_stats(mission: SpaceMission) -> None:
     print(f"Budget: ${mission.budget_millions:.1f}M")
     print(f"Crew size: {len(mission.crew)}")
     print("Crew members:")
-    print(
-        "\n".join(
-            f"- {crew.name} ({crew.rank.value}) - {crew.specialization}"
-            for crew in mission.crew
-        ),
-    )
+    for member in mission.crew:
+        print(
+            f"- {member.name} ({member.rank.value}) - {member.specialization}",
+        )
 
 
 def main() -> None:
