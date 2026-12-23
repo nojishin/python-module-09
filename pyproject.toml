@@ -1,0 +1,45 @@
+[project]
+name = "python-module-09"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "flake8>=7.3.0",
+    "mypy>=2.2.0",
+    "ruff>=0.15.20",
+]
+
+[tool.ruff]
+line-length = 79
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203", # conflicts with D211
+    "D213", # conflicts with D212
+    "CPY001", # no copyright notice needed for a school project
+    "T201", # intentional CLI output, not debug leftovers
+    "D", # docstrings not required by the subject
+    "INP001", # exercise dirs are standalone scripts, no __init__.py
+    "S311", # subject requires random; no security use
+    # "PTH123", # subject allows only open(); pathlib is not authorized
+]
+unfixable = [
+    "F401", # unused import
+    "F841", # unused variable
+]
+
+[tool.mypy]
+python_version = "3.15"
+strict = true
+warn_unreachable = true
+enable_error_code = [
+    "ignore-without-code",
+    "redundant-expr",
+    "truthy-bool",
+]

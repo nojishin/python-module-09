@@ -1,0 +1,11 @@
+{
+    "mypy-type-checker.interpreter": [
+        "${userHome}/.local/share/uv/python/cpython-3.13-macos-aarch64-none/bin/python3.13"
+    ],
+    "mypy-type-checker.path": [
+        "/usr/bin/env",
+        "-u",
+        "PYTHONPATH",
+        "${workspaceFolder}/.venv/bin/mypy"
+    ]
+}
