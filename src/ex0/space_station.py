@@ -48,7 +48,7 @@ def main() -> None:
             crew_size=21,  # invalid: must be <= 20
             power_level=85.5,
             oxygen_level=92.3,
-            last_maintenance=datetime.now(tz=UTC),
+            last_maintenance=datetime.now(UTC),
         )
     except ValidationError as e:
         for error in e.errors():
