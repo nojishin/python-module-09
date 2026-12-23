@@ -14,13 +14,13 @@ class SpaceStation(BaseModel):
     notes: str | None = Field(default=None, max_length=200)
 
 
-def print_stats(space_station: SpaceStation) -> None:
-    print(f"ID: {space_station.station_id}")
-    print(f"Name: {space_station.name}")
-    print(f"Crew: {space_station.crew_size} people")
-    print(f"Power: {space_station.power_level}%")
-    print(f"Oxygen: {space_station.oxygen_level}%")
-    status = "Operational" if space_station.is_operational else "Offline"
+def print_stats(station: SpaceStation) -> None:
+    print(f"ID: {station.station_id}")
+    print(f"Name: {station.name}")
+    print(f"Crew: {station.crew_size} people")
+    print(f"Power: {station.power_level}%")
+    print(f"Oxygen: {station.oxygen_level}%")
+    status = "Operational" if station.is_operational else "Offline"
     print(f"Status: {status}")
 
 
@@ -40,7 +40,7 @@ def main() -> None:
     print()
 
     print("=" * 40)
-    print("Expected validation error")
+    print("Expected validation error:")
     try:
         SpaceStation(
             station_id="ISS001",
