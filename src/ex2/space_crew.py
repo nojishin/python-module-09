@@ -61,10 +61,10 @@ class SpaceMission(BaseModel):
                     f"{MIN_EXPERIENCED_RATIO:.0%} experienced crew "
                     f"{EXPERIENCED_YEARS}+ years)"
                 )
+                raise ValueError(msg)
 
         if not all(member.is_active for member in self.crew):
             msg = "All crew members must be active"
             raise ValueError(msg)
 
         return self
-
