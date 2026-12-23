@@ -99,7 +99,7 @@ def main() -> None:
         )
     except ValidationError as e:
         for error in e.errors():
-            print(error["ctx"]["error"])
+            print(error["msg"].removeprefix("Value error, "))
 
 
 if __name__ == "__main__":
