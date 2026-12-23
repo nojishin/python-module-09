@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Self
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, ValidationError, model_validator
 
 LONG_MISSION_DAYS = 365
 EXPERIENCED_YEARS = 5
@@ -57,9 +57,9 @@ class SpaceMission(BaseModel):
             )
             if experienced / len(self.crew) < MIN_EXPERIENCED_RATIO:
                 msg = (
-                    f"Long missions (> {LONG_MISSION_DAYS}) need "
+                    f"Long missions (> {LONG_MISSION_DAYS} days) need "
                     f"{MIN_EXPERIENCED_RATIO:.0%} experienced crew "
-                    f"{EXPERIENCED_YEARS}+ years)"
+                    f"({EXPERIENCED_YEARS}+ years)"
                 )
                 raise ValueError(msg)
 
@@ -68,3 +68,107 @@ class SpaceMission(BaseModel):
             raise ValueError(msg)
 
         return self
+
+
+def print_stats(mission: SpaceMission) -> None:
+    print(f"Mission: {mission.mission_name}")
+    print(f"ID: {mission.mission_id}")
+    print(f"Destination: {mission.destination}")
+    print(f"Duration: {mission.duration_days} days")
+    print(f"Budget: ${mission.budget_millions:.1f}M")
+    print(f"Crew size: {len(mission.crew)}")
+    print("Crew members:")
+    print(
+        "\n".join(
+            f"- {crew.name} ({crew.rank.value}) - {crew.specialization}"
+            for crew in mission.crew
+        ),
+    )
+
+
+def main() -> None:
+    print("Space Mission Crew Validation")
+    print("=" * 40)
+    print("Valid mission created:")
+
+    mission = SpaceMission(
+        mission_id="M2024_MARS",
+        mission_name="Mars Colony Establishment",
+        launch_date=datetime.now(UTC),
+        destination="Mars",
+        duration_days=900,
+        budget_millions=2500.0,
+        crew=[
+            CrewMember(
+                member_id="CM001",
+                name="Sarah Connor",
+                rank=Rank.COMMANDER,
+                age=45,
+                specialization="Mission Command",
+                years_experience=20,
+            ),
+            CrewMember(
+                member_id="CM002",
+                name="John Smith",
+                rank=Rank.LIEUTENANT,
+                age=35,
+                specialization="Navigation",
+                years_experience=10,
+            ),
+            CrewMember(
+                member_id="CM003",
+                name="Alice Johnson",
+                rank=Rank.OFFICER,
+                age=29,
+                specialization="Engineering",
+                years_experience=4,
+            ),
+        ],
+    )
+    print_stats(mission)
+    print()
+
+    print("=" * 40)
+    print("Expected validation error:")
+    try:
+        SpaceMission(
+            mission_id="M2024_MARS",
+            mission_name="Mars Colony Establishment",
+            launch_date=datetime.now(UTC),
+            destination="Mars",
+            duration_days=900,
+            budget_millions=2500.0,
+            crew=[
+                CrewMember(
+                    member_id="CM001",
+                    name="Sarah Connor",
+                    rank=Rank.CADET,  # invalid: no Commander or Captain
+                    age=45,
+                    specialization="Communications",
+                    years_experience=20,
+                ),
+                CrewMember(
+                    member_id="CM002",
+                    name="John Smith",
+                    rank=Rank.LIEUTENANT,
+                    age=35,
+                    specialization="Navigation",
+                    years_experience=10,
+                ),
+                CrewMember(
+                    member_id="CM003",
+                    name="Alice Johnson",
+                    rank=Rank.OFFICER,
+                    age=29,
+                    specialization="Engineering",
+                    years_experience=4,
+                ),
+            ],
+        )
+    except ValidationError as e:
+        for error in e.errors():
+            print(error["ctx"]["error"])
+
+
+if __name__ == "__main__":
+    main()
